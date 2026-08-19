@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Programs — Big Heart Community</title>
+<meta name="description" content="Big Heart Community's children's home, youth empowerment and community welfare programmes in Kenya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><span class="star"></span></span>
+      Big Heart Community
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="programs.html" aria-current="page">Our Programs</a>
+      <a href="donate.html">Donate</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66 4.93 19.07M19.07 4.93 17.66 6.34"/></svg>
+      </button>
+      <a href="donate.html" class="btn btn-primary desktop-only">Donate Now</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="nav-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  document.getElementById("nav-toggle").addEventListener("click", function(){
+    var links = document.getElementById("nav-links");
+    var open = links.classList.toggle("is-open");
+    this.setAttribute("aria-expanded", open);
+  });
+</script>
+
+<div class="page-header">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">Our Programs</span>
+    <h1 style="font-size:var(--step-3);">Three ways we show up</h1>
+    <p>Each programme has its own team, budget line and reporting — so you can support the exact cause closest to your heart.</p>
+  </div>
+</div>
+
+<section class="section" id="children">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:center; gap:3rem;">
+      <div>
+        <span class="eyebrow">Programme 01</span>
+        <h2>Children's Home</h2>
+        <p>Our residential home houses children who have lost parents or been separated from safe family care. We provide:</p>
+        <ul style="display:grid; gap:0.6rem; margin-bottom:1.5rem;">
+          <li>— Housing, meals and clothing</li>
+          <li>— School fees, uniforms and tutoring</li>
+          <li>— Islamic upbringing and Qur'an memorisation classes</li>
+          <li>— Medical care and counselling</li>
+          <li>— A resident matron and caregiving staff around the clock</li>
+        </ul>
+        <a href="donate.html" class="btn btn-outline">Sponsor a child</a>
+      </div>
+      <div class="card" style="background:var(--bg-sunken);">
+        <div class="card-mark"><span class="star"></span></div>
+        <h3>Child sponsorship</h3>
+        <p>KES 2,500/month covers one child's food, schooling and care. Sponsors receive termly updates on their child's progress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="star-divider"><span class="star"></span><span class="star"></span><span class="star"></span></div>
+
+<section class="section section--sunken" id="youth">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:center; gap:3rem;">
+      <div class="card" style="order:2;">
+        <div class="card-mark"><span class="star"></span></div>
+        <h3>Vocational tracks</h3>
+        <p>Tailoring, phone repair, welding, computer skills and small-business basics, run in partnership with local trainers.</p>
+      </div>
+      <div>
+        <span class="eyebrow">Programme 02</span>
+        <h2>Youth Empowerment</h2>
+        <p>For young people ageing out of care or facing unemployment, we offer a bridge into independent, dignified livelihoods:</p>
+        <ul style="display:grid; gap:0.6rem; margin-bottom:1.5rem;">
+          <li>— Mentorship from working professionals</li>
+          <li>— Vocational and digital skills training</li>
+          <li>— Micro-grants and business start-up support</li>
+          <li>— Job placement assistance</li>
+        </ul>
+        <a href="donate.html" class="btn btn-outline">Fund a training slot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="welfare">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:center; gap:3rem;">
+      <div>
+        <span class="eyebrow">Programme 03</span>
+        <h2>Community Welfare</h2>
+        <p>We extend support beyond our own walls to widows, the elderly and families in crisis:</p>
+        <ul style="display:grid; gap:0.6rem; margin-bottom:1.5rem;">
+          <li>— Monthly food hampers for vulnerable households</li>
+          <li>— Emergency medical assistance</li>
+          <li>— Ramadan iftar and Eid support</li>
+          <li>— Qurbani/Udhiya meat distribution</li>
+        </ul>
+        <a href="donate.html" class="btn btn-outline">Support a family</a>
+      </div>
+      <div class="card" style="background:var(--bg-sunken);">
+        <div class="card-mark"><span class="star"></span></div>
+        <h3>Zakat-eligible</h3>
+        <p>Our welfare and child support programmes are structured to accept Zakat, and we can issue a Zakat-eligibility acknowledgement on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sunken">
+  <div class="wrap">
+    <div class="cta-banner">
+      <div>
+        <h2>Pick a programme, then pick your gift.</h2>
+        <p>One-off, monthly, Zakat or Sadaqah — every option is on the donate page.</p>
+      </div>
+      <a href="donate.html" class="btn btn-primary">Go to Donate</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="color:#fff; margin-bottom:1rem; display:inline-flex;">
+          <span class="brand-mark"><span class="star"></span></span>
+          Big Heart Community
+        </a>
+        <p style="color:rgba(251,248,241,0.65); max-width:22rem;">A Kenyan community-based organisation caring for orphaned children and supporting youth and vulnerable families, guided by Islamic values of compassion and trust.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="programs.html">Our Programs</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="programs.html#children">Children's Home</a></li>
+          <li><a href="programs.html#youth">Youth Empowerment</a></li>
+          <li><a href="programs.html#welfare">Community Welfare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <ul>
+          <li>Nairobi, Kenya</li>
+          <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+          <li><a href="mailto:info@bigheartcommunity.org">info@bigheartcommunity.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Big Heart Community CBO. All rights reserved.</span>
+      <span>Registered Community Based Organisation, Kenya</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

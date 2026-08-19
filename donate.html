@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — Big Heart Community</title>
+<meta name="description" content="Donate to Big Heart Community via bank transfer, M-Pesa or card. Support our children's home and youth programmes in Kenya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://checkout.flutterwave.com/v3.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-mark"><span class="star"></span></span>
+      Big Heart Community
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="programs.html">Our Programs</a>
+      <a href="donate.html" aria-current="page">Donate</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66 4.93 19.07M19.07 4.93 17.66 6.34"/></svg>
+      </button>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" id="nav-toggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  document.getElementById("nav-toggle").addEventListener("click", function(){
+    var links = document.getElementById("nav-links");
+    var open = links.classList.toggle("is-open");
+    this.setAttribute("aria-expanded", open);
+  });
+</script>
+
+<div class="page-header">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">Donate</span>
+    <h1 style="font-size:var(--step-3);">Give in the way that suits you</h1>
+    <p>Bank transfer, M-Pesa or card — choose below. 100% of Zakat contributions go directly to eligible recipients.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid-2" style="gap:3rem; align-items:start;">
+
+      <!-- Left: donation details form -->
+      <div>
+        <div class="field">
+          <label for="donation-type">What is this gift?</label>
+          <select id="donation-type">
+            <option>General Donation</option>
+            <option>Zakat</option>
+            <option>Sadaqah</option>
+            <option>Child Sponsorship</option>
+            <option>Qurbani / Udhiya</option>
+          </select>
+        </div>
+
+        <label style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:0.5rem;">Amount (KES)</label>
+        <div class="amount-grid">
+          <button type="button" class="amount-btn" data-amount="1000">1,000</button>
+          <button type="button" class="amount-btn" data-amount="2500" aria-pressed="true">2,500</button>
+          <button type="button" class="amount-btn" data-amount="5000">5,000</button>
+          <button type="button" class="amount-btn" data-amount="10000">10,000</button>
+        </div>
+        <div class="field">
+          <label for="amount">Or enter a custom amount</label>
+          <input type="number" id="amount" min="1" value="2500" inputmode="numeric">
+        </div>
+
+        <div class="field">
+          <label for="donor-name">Full name</label>
+          <input type="text" id="donor-name" placeholder="Your name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="donor-email">Email address</label>
+          <input type="email" id="donor-email" placeholder="you@example.com" autocomplete="email">
+        </div>
+
+        <div class="note-box" style="margin-top:1.5rem;">
+          Prefer to give anonymously or discuss a larger gift, land, or a Waqf endowment? Reach us directly on the <a href="contact.html" style="color:var(--primary-strong); font-weight:600;">contact page</a>.
+        </div>
+      </div>
+
+      <!-- Right: payment method tabs -->
+      <div>
+        <div class="tabs" role="tablist" aria-label="Payment method">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="bank">Bank Transfer</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="mpesa">M-Pesa</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="card">Card / Mobile Money</button>
+        </div>
+
+        <form id="donate-form">
+          <!-- Bank transfer -->
+          <div data-panel="bank" class="card">
+            <h3 style="font-size:1.1rem;">Direct bank transfer</h3>
+            <p style="margin-bottom:1rem;">Transfer directly from your bank or banking app using the details below, then submit this form so we know to expect it.</p>
+            <div class="pay-info-row"><span>Bank</span><b>[Your Bank Name]</b></div>
+            <div class="pay-info-row"><span>Account name</span><b>Big Heart Community CBO</b></div>
+            <div class="pay-info-row">
+              <span>Account number</span>
+              <span><b id="acc-number">0000000000</b> <button type="button" class="copy-btn" data-copy="0000000000">Copy</button></span>
+            </div>
+            <div class="pay-info-row"><span>Branch</span><b>[Branch Name]</b></div>
+            <div class="pay-info-row"><span>SWIFT code</span><b>[SWIFTCODE]</b></div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:1.5rem;">I've made the transfer</button>
+          </div>
+
+          <!-- M-Pesa -->
+          <div data-panel="mpesa" class="card" hidden>
+            <h3 style="font-size:1.1rem;">Pay with M-Pesa</h3>
+            <p style="margin-bottom:1rem;">Go to M-Pesa → Lipa na M-Pesa → Pay Bill, and enter these details.</p>
+            <div class="pay-info-row">
+              <span>Paybill number</span>
+              <span><b id="paybill">000000</b> <button type="button" class="copy-btn" data-copy="000000">Copy</button></span>
+            </div>
+            <div class="pay-info-row"><span>Account number</span><b>Your name or "Donation"</b></div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:1.5rem;">I've sent the M-Pesa payment</button>
+            <p style="font-size:0.8rem; margin-top:1rem; margin-bottom:0;">Want the STK push prompt to pop up automatically instead? That needs Safaricom's Daraja API wired up on a backend — see the note below.</p>
+          </div>
+
+          <!-- Card / mobile money via Flutterwave -->
+          <div data-panel="card" class="card" hidden>
+            <h3 style="font-size:1.1rem;">Card or mobile money</h3>
+            <p style="margin-bottom:1rem;">Pay securely by Visa/Mastercard or mobile money via our payment partner. You'll be redirected to a secure checkout.</p>
+            <button type="submit" class="btn btn-primary btn-block">Pay securely by card or mobile money</button>
+            <p style="font-size:0.78rem; margin-top:1rem; margin-bottom:0;">Processed by Flutterwave. Card details never touch our servers.</p>
+          </div>
+
+          <p id="donate-status" role="status" style="margin-top:1rem; font-weight:600; color:var(--primary-strong);"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="star-divider"><span class="star"></span><span class="star"></span><span class="star"></span></div>
+
+<section class="section section--sunken">
+  <div class="wrap">
+    <span class="eyebrow">Where your money goes</span>
+    <h2>How a gift moves, step by step</h2>
+    <div class="flow" style="margin-top:2rem;">
+      <div class="flow-step">
+        <div class="idx">1</div>
+        <h3 style="font-size:1.05rem;">You give</h3>
+        <p style="margin:0;">Via bank, M-Pesa or card, tagged to a fund: children's home, youth, welfare or general.</p>
+      </div>
+      <div class="flow-step">
+        <div class="idx">2</div>
+        <h3 style="font-size:1.05rem;">We record it</h3>
+        <p style="margin:0;">Every gift is logged against its fund and reconciled monthly by our treasurer.</p>
+      </div>
+      <div class="flow-step">
+        <div class="idx">3</div>
+        <h3 style="font-size:1.05rem;">It's spent on purpose</h3>
+        <p style="margin:0;">Funds are drawn only for the programme they were given to.</p>
+      </div>
+      <div class="flow-step">
+        <div class="idx">4</div>
+        <h3 style="font-size:1.05rem;">We report back</h3>
+        <p style="margin:0;">Sponsors and major donors receive updates on the impact of their giving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="note-box">
+      <strong>Setting this up for real:</strong> replace the bracketed bank details and paybill number above with your actual ones. The card button uses Flutterwave's inline checkout — create a free Flutterwave account, take your <em>public key</em> from the dashboard, and paste it into <code>launchFlutterwave()</code> in <code>js/script.js</code> (public keys are safe in front-end code; never expose your secret key there). For automatic M-Pesa STK push prompts instead of manual paybill entry, you'll need a small backend calling Safaricom's Daraja API — happy to help you build that next.
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="color:#fff; margin-bottom:1rem; display:inline-flex;">
+          <span class="brand-mark"><span class="star"></span></span>
+          Big Heart Community
+        </a>
+        <p style="color:rgba(251,248,241,0.65); max-width:22rem;">A Kenyan community-based organisation caring for orphaned children and supporting youth and vulnerable families, guided by Islamic values of compassion and trust.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="programs.html">Our Programs</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="programs.html#children">Children's Home</a></li>
+          <li><a href="programs.html#youth">Youth Empowerment</a></li>
+          <li><a href="programs.html#welfare">Community Welfare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <ul>
+          <li>Nairobi, Kenya</li>
+          <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+          <li><a href="mailto:info@bigheartcommunity.org">info@bigheartcommunity.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Big Heart Community CBO. All rights reserved.</span>
+      <span>Registered Community Based Organisation, Kenya</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
